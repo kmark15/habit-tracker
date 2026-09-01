@@ -1,0 +1,18 @@
+# =========================
+# Frontend - React
+# =========================
+
+HabitTrackerFE/node_modules/
+HabitTrackerFE/dist/
+
+# =========================
+# Backend - .NET
+# =========================
+
+**/bin/
+**/obj/
+.vs/
+
+
+# ASP.NET local settings
+**/appsettings.Development.json

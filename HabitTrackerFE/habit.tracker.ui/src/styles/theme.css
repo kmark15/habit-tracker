@@ -1,0 +1,70 @@
+/* ==========================================
+   LIGHT THEME
+========================================== */
+
+:root {
+  --background: var(--slate-50);
+  --foreground: var(--slate-950);
+
+  --card: var(--white);
+  --card-foreground: var(--slate-950);
+
+  --border: var(--slate-200);
+
+  --primary: var(--indigo-600);
+  --primary-hover: var(--indigo-500);
+
+  --secondary: var(--slate-100);
+  --secondary-foreground: var(--slate-950);
+
+  --text-primary: var(--slate-950);
+  --text-secondary: var(--slate-500);
+  --text-muted: var(--slate-400);
+
+  --success: var(--green-500);
+  --warning: var(--amber-500);
+  --danger: var(--red-500);
+
+  --surface: var(--slate-50);
+  --surface-hover: var(--slate-100);
+
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+
+/* ==========================================
+   DARK THEME
+========================================== */
+
+.dark {
+  --background: var(--slate-900);
+  --foreground: var(--slate-50);
+
+  --card: var(--slate-800);
+  --card-foreground: var(--slate-50);
+
+  --border: var(--slate-700);
+
+  --primary: var(--indigo-600);
+  --primary-hover: var(--indigo-500);
+
+  --secondary: var(--slate-700);
+  --secondary-foreground: var(--slate-50);
+
+  --text-primary: var(--slate-50);
+  --text-secondary: var(--slate-300);
+  --text-muted: var(--slate-400);
+
+  --success: var(--green-500);
+  --warning: var(--amber-500);
+  --danger: var(--red-500);
+
+  --surface: var(--slate-900);
+  --surface-hover: var(--slate-700);
+
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
