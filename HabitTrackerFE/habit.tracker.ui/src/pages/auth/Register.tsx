@@ -112,56 +112,6 @@ const Register = () => {
               {/* =========================
                   FULL NAME
               ========================== */}
-              {/* <div>
-                <label
-                  htmlFor="name"
-                  className="
-                    mb-2 block
-                    text-sm font-medium
-                    text-[var(--text-primary)]
-                  "
-                >
-                  Full Name
-                </label>
-
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  placeholder="John Doe"
-                  value={values.name}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  className={`
-                    w-full rounded-lg
-                    border
-                    bg-[var(--surface)]
-                    px-4 py-3
-                    text-sm
-                    text-[var(--text-primary)]
-                    outline-none
-                    placeholder:text-[var(--text-muted)]
-                    transition
-
-                    focus:border-[var(--primary)]
-                    focus:ring-2
-                    focus:ring-[var(--primary)]/20
-
-                    ${
-                      touched.name && errors.name
-                        ? "border-[var(--danger)]"
-                        : "border-[var(--border)]"
-                    }
-                  `}
-                />
-
-                <ErrorMessage
-                  name="name"
-                  component="p"
-                  className="mt-1 text-xs text-[var(--danger)]"
-                />
-              </div> */}
-
               <Textbox
                 id="name"
                 name="name"
@@ -177,52 +127,6 @@ const Register = () => {
               {/* =========================
                   EMAIL
               ========================== */}
-              {/* <div>
-                <label
-                  htmlFor="email"
-                  className="
-                    mb-2 block
-                    text-sm font-medium
-                    text-[var(--text-primary)]
-                  "
-                >
-                  Email
-                </label>
-
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  placeholder="you@example.com"
-                  value={values.email}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  className={`
-                    w-full rounded-lg
-                    border
-                    bg-[var(--surface)]
-                    px-4 py-3
-                    text-sm
-                    text-[var(--text-primary)]
-                    outline-none
-                    placeholder:text-[var(--text-muted)]
-                    transition
-                    focus:border-[var(--primary)]
-                    focus:ring-2
-                    focus:ring-[var(--primary)]/20
-                    ${
-                      touched.email && errors.email
-                        ? "border-[var(--danger)]"
-                        : "border-[var(--border)]"
-                    }
-                  `}
-                />
-                <ErrorMessage
-                  name="email"
-                  component="p"
-                  className="mt-1 text-xs text-[var(--danger)]"
-                />
-              </div> */}
               <Textbox
                 id="email"
                 name="email"
