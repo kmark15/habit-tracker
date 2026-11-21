@@ -6,8 +6,8 @@ interface AuthState {
 }
 
 const initialState: AuthState = {
-  token: null,
-  isAuthenticated: false,
+  token: sessionStorage.getItem("token"),
+  isAuthenticated: !!sessionStorage.getItem("token"),
 };
 
 const authSlice = createSlice({
@@ -16,13 +16,16 @@ const authSlice = createSlice({
   reducers: {
     // These are reducer functions, functions which updates the redux state with the help of payload.
     setCredentials: (state, action) => {
-      state.token = action.payload;
+      const token = action.payload.token || action.payload;
+      state.token = token;
       state.isAuthenticated = true;
+      sessionStorage.setItem("token", token);
     },
 
     logout: (state) => {
       state.token = null;
       state.isAuthenticated = false;
+      sessionStorage.removeItem("token");
     },
   },
 });

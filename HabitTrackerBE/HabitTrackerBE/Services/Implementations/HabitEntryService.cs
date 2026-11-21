@@ -73,7 +73,7 @@ namespace HabitTrackerBE.Services.Implementations
 
 
         public async Task<List<WeekStatusDto>> GetWeekStatus(int userId) {
-            var today = DateTime.Now.Date;
+            var today = DateTime.UtcNow.Date;
             var start = today.AddDays(-6);
 
             var habits = await _habitRepo.GetActiveHabits(userId);
@@ -101,6 +101,54 @@ namespace HabitTrackerBE.Services.Implementations
                     result.Add(new WeekStatusDto { Date = date, Status = "fail" });
             }
             return result;
+        }
+
+        public async Task<WeekProductivityDto> GetWeekProductivity(int userId)
+        {
+            var today = DateTime.UtcNow.Date;
+            var start = today.AddDays(-6);
+
+            var habits = await _habitRepo.GetActiveHabits(userId);
+            var entries = await _repo.GetRange(userId, start, today);
+
+            int completed = 0;
+            int missed = 0;
+            int pending = 0;
+
+            for (int i = 0; i < 7; i++)
+            {
+                var date = start.AddDays(i);
+                var dayEntries = entries.Where(e => e.Date.Date == date).ToList();
+                var dayHabits = habits.Where(h => h.CreatedAt.Date <= date).ToList();
+
+                foreach (var habit in dayHabits)
+                {
+                    var entry = dayEntries.FirstOrDefault(e => e.HabitId == habit.Id);
+                    if (entry != null)
+                    {
+                        if (entry.IsCompleted)
+                            completed++;
+                        else
+                            missed++;
+                    }
+                    else
+                    {
+                        pending++;
+                    }
+                }
+            }
+
+            int total = completed + missed + pending;
+            double completionRate = total > 0 ? Math.Round((double)completed / total * 100, 1) : 0;
+
+            return new WeekProductivityDto
+            {
+                Completed = completed,
+                Missed = missed,
+                Pending = pending,
+                Total = total,
+                CompletionRate = completionRate
+            };
         }
     }
 }

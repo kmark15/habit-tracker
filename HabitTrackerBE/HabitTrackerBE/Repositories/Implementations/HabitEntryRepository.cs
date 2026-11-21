@@ -37,8 +37,8 @@ namespace HabitTrackerBE.Repositories.Implementations
             await _context.SaveChangesAsync();
         }
 
-        public async Task<List<HabitEntry>> GetRange(int userId, DateTime Start, DateTime end) {
-            return await _context.HabitEntries.Where(e  => e.UserId == userId && e.Date.Date >= Start.Date && e.Date.Date == end.Date).ToListAsync();
+        public async Task<List<HabitEntry>> GetRange(int userId, DateTime start, DateTime end) {
+            return await _context.HabitEntries.Where(e => e.UserId == userId && e.Date.Date >= start.Date && e.Date.Date <= end.Date).ToListAsync();
         }
 
         public async Task<List<HabitEntry>> GetAllByUser(int userId) {

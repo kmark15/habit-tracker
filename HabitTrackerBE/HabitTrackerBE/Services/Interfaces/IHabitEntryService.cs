@@ -10,5 +10,7 @@ namespace HabitTrackerBE.Services.Interfaces
         Task<List<HabitEntryCalendarDto>> GetMonthly(int userId, int month, int year);
 
         Task<List<WeekStatusDto>> GetWeekStatus(int userId);
+
+        Task<WeekProductivityDto> GetWeekProductivity(int userId);
     }
 }

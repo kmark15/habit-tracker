@@ -18,7 +18,7 @@ interface RegisterFormValues {
 
 const Register = () => {
   const navigate = useNavigate();
-  const [register, result] = useRegisterMutation();
+  const [register] = useRegisterMutation();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 

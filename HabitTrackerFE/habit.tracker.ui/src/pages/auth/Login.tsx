@@ -18,7 +18,7 @@ interface LoginFormValues {
 const Login = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const [login, { isLoading }] = useLoginMutation();
+  const [login] = useLoginMutation();
   const [showPassword, setShowPassword] = useState(false);
 
   const initialValues = {

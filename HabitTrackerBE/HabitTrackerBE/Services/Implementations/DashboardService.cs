@@ -6,16 +6,18 @@ namespace HabitTrackerBE.Services.Implementations
 {
     public class DashboardService : IDashboardService
     {
-        public readonly IHabitRepository _habitRepo;
-        public readonly IHabitEntryRepository _entryRepo;
-        public DashboardService(IHabitRepository repo, IHabitEntryRepository entryRepo) {
+        private readonly IHabitRepository _habitRepo;
+        private readonly IHabitEntryRepository _entryRepo;
 
+        public DashboardService(IHabitRepository repo, IHabitEntryRepository entryRepo)
+        {
             _habitRepo = repo;
             _entryRepo = entryRepo;
         }
+
         public async Task<DashboardDto> GetDashboard(int userId)
         {
-            var today = DateTime.Now.Date;
+            var today = DateTime.UtcNow.Date;
             int daysInMonth = DateTime.DaysInMonth(today.Year, today.Month);
             var habits = await _habitRepo.GetActiveHabits(userId);
             var entries = await _entryRepo.GetAllByUser(userId);
@@ -26,34 +28,45 @@ namespace HabitTrackerBE.Services.Implementations
             // Completed Today count
             var completedToday = entries.Count(e => e.Date.Date == today && e.IsCompleted);
 
-           // Active days count
-            var activeDays = entries.Where(e => e.IsCompleted).Select(e => e.Date).Distinct().Count();
+            // Active days count
+            var activeDays = entries.Where(e => e.IsCompleted).Select(e => e.Date.Date).Distinct().Count();
 
-            // Streak month wise
+            // Streak (current month, consecutive days backward from today)
             int streak = 0;
-            for (int i = 0; i < daysInMonth; i++) {
+            for (int i = 0; i < daysInMonth; i++)
+            {
                 var date = today.AddDays(-i);
-                var todayCompletedHabits = entries.Where(e => e.Date.Date == date && e.IsCompleted);
-                todayCompletedHabits.Select(h => h.Id);
-                var completedMandatory = todayCompletedHabits.Where(e => mandatoryIds.Contains(e.HabitId)).Count();
+                var completedMandatory = entries
+                    .Where(e => e.Date.Date == date && e.IsCompleted && mandatoryIds.Contains(e.HabitId))
+                    .Select(e => e.HabitId)
+                    .Distinct()
+                    .Count();
 
                 if (mandatoryIds.Count > 0 && mandatoryIds.Count == completedMandatory)
                 {
                     streak++;
                 }
-                else {
+                else
+                {
                     break;
                 }
             }
 
-            // Consistency
-            var totalManatoryexpected = mandatoryIds.Count * 30;
+            // Consistency = completed mandatory / expected mandatory for current month
+            var startOfMonth = new DateTime(today.Year, today.Month, 1);
+            var endOfMonth = startOfMonth.AddMonths(1).AddDays(-1);
 
-            var completedMandatoryHabits = entries.Where(e => e.IsCompleted && mandatoryIds.Contains(e.HabitId)).Count();
+            var monthlyEntries = entries
+                .Where(e => e.Date.Date >= startOfMonth && e.Date.Date <= endOfMonth && e.IsCompleted && mandatoryIds.Contains(e.HabitId))
+                .ToList();
+
+            var totalMandatoryExpected = mandatoryIds.Count * daysInMonth;
+            var completedMandatoryInMonth = monthlyEntries.Count;
 
             int consistency = 0;
-            if (totalManatoryexpected > 0) {
-                consistency = (completedMandatoryHabits * 100) / totalManatoryexpected;
+            if (totalMandatoryExpected > 0)
+            {
+                consistency = (completedMandatoryInMonth * 100) / totalMandatoryExpected;
             }
 
             return new DashboardDto
@@ -64,9 +77,7 @@ namespace HabitTrackerBE.Services.Implementations
                 CompletedToday = completedToday,
                 TotalHabits = habits.Count,
                 Mandatoryhabits = mandatoryIds.Count,
-
             };
-
         }
     }
 }
