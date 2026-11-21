@@ -198,26 +198,15 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<JwtHelper>();
 
 
-// ----------------------
-// Habit Repository
-// ----------------------
-// Whenever IHabitRepository is requested,
-// ASP.NET Core creates/uses HabitRepository.
 builder.Services.AddScoped<IHabitRepository, HabitRepository>();
 
-
-// ----------------------
-// Habit Service
-// ----------------------
-// Whenever IHabitService is requested,
-// ASP.NET Core provides HabitService.
 builder.Services.AddScoped<IHabitService, HabitService>();
 
-
-// ----------------------
-// Habit Entry Repository
-// ----------------------
 builder.Services.AddScoped<IHabitEntryRepository, HabitEntryRepository>();
+
+builder.Services.AddScoped<IHabitEntryService, HabitEntryService>();
+
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 
 var app = builder.Build();

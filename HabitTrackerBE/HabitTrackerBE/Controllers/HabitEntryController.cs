@@ -8,7 +8,7 @@ using System.Security.Claims;
 
 namespace HabitTrackerBE.Controllers
 {
-    [Authorize]
+    //[Authorize]
     [ApiController]
     [Route("api/habit-entries")]
     public class HabitEntryController : Controller
@@ -30,8 +30,8 @@ namespace HabitTrackerBE.Controllers
         [HttpGet]
         public async Task<IActionResult> GetMonthly([FromQuery] GetMonthQueryDto query)
         {
-            var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value);
-            var data = await _service.GetMonthly(userId, query.Month, query.Year);
+            //var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value);
+            var data = await _service.GetMonthly(1, query.Month, query.Year);
 
             return Ok(ApiResponse<List<HabitEntryCalendarDto>>.SuccessResponse(data, "Monthly data fetched."));
 

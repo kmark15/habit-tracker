@@ -6,9 +6,9 @@ import {
   Lightbulb,
   Sparkles,
   Settings,
-  UserRound,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
+import logo from "@/assets/HabitTracker_icon_transparent.png";
 
 const menuItems = [
   {
@@ -52,11 +52,13 @@ const bottomMenuItems = [
 ];
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-200 ${
-    isActive
-      ? "bg-primary text-white"
-      : "text-slate-400 hover:bg-slate-800 hover:text-white"
-  }`;
+  `flex items-center justify-center w-10 h-10 rounded-lg
+   transition-all duration-200
+   ${
+     isActive
+       ? "bg-[var(--primary)] text-white shadow-md ring-1 ring-[var(--primary)]"
+       : "text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+   }`;
 
 const sidebarTooltip = (name: string) => (
   <span
@@ -65,9 +67,11 @@ const sidebarTooltip = (name: string) => (
       hidden group-hover:block
       whitespace-nowrap
       rounded-md
-      bg-slate-800
+      bg-[var(--card)]
       px-2 py-1
-      text-xs text-white
+      text-xs
+      text-[var(--text-primary)]
+      border border-[var(--border)]
       shadow-lg
     "
   >
@@ -77,10 +81,28 @@ const sidebarTooltip = (name: string) => (
 
 const Sidebar = () => {
   return (
-    <aside className="flex h-screen w-16 flex-col items-center border-r border-slate-800 bg-slate-950 py-4">
+    <aside
+      className="
+        flex h-screen w-16 flex-col items-center
+        border-r border-[var(--border)]
+        bg-[var(--background)]
+        py-8
+      "
+    >
       {/* Logo */}
-      <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
-        <Sparkles size={20} className="text-white" />
+      <div
+        className="
+          mb-4 flex h-10 w-10 items-center
+          justify-center rounded-lg
+          bg-primary
+        "
+      >
+        <img
+          src={logo}
+          width={60}
+          height={60}
+          alt="Habit Tracker Logo"
+        />
       </div>
 
       {/* Main Navigation */}
@@ -89,8 +111,14 @@ const Sidebar = () => {
           const Icon = item.icon;
 
           return (
-            <div key={item.path} className="group relative">
-              <NavLink to={item.path} className={navLinkClass}>
+            <div
+              key={item.path}
+              className="group relative"
+            >
+              <NavLink
+                to={item.path}
+                className={navLinkClass}
+              >
                 <Icon size={20} />
               </NavLink>
 
@@ -100,14 +128,21 @@ const Sidebar = () => {
         })}
 
         {/* Divider */}
-        <div className="my-2 h-px w-8 bg-slate-800" />
+        <div className="my-2 h-px w-8 bg-[var(--border)]" />
 
+        {/* Bottom Navigation */}
         {bottomMenuItems.map((item) => {
           const Icon = item.icon;
 
           return (
-            <div key={item.path} className="group relative">
-              <NavLink to={item.path} className={navLinkClass}>
+            <div
+              key={item.path}
+              className="group relative"
+            >
+              <NavLink
+                to={item.path}
+                className={navLinkClass}
+              >
                 <Icon size={20} />
               </NavLink>
 
@@ -116,15 +151,6 @@ const Sidebar = () => {
           );
         })}
       </nav>
-
-      {/* Profile */}
-      <div className="group relative">
-        <NavLink to="/profile" className={navLinkClass}>
-          <UserRound size={20} />
-        </NavLink>
-
-        {sidebarTooltip("Profile")}
-      </div>
     </aside>
   );
 };
