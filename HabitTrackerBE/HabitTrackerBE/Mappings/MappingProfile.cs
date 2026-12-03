@@ -10,7 +10,9 @@ namespace HabitTrackerBE.Mappings
         public MappingProfile() {
             CreateMap<HabitEntry, HabitEntryDto>();
             CreateMap<ToggleHabitEntryDto, HabitEntry>();
-            CreateMap<Habit, TodayHabitDto>().ForMember(dest => dest.HabitId, opt => opt.MapFrom(src => src.Id));
+            CreateMap<Habit, TodayHabitDto>()
+                .ForMember(dest => dest.HabitId, opt => opt.MapFrom(src => src.Id))
+                .ForMember(dest => dest.Title, opt => opt.MapFrom(src => src.Name));
             CreateMap<UpdateHabitDto, Habit>();
         }
     }

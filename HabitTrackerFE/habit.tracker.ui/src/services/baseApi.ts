@@ -61,6 +61,7 @@ export const baseApi = createApi({
     "Week",
     "TodayHabits",
     "WeekProductivity",
+    "Habits",
   ],
   endpoints: () => ({}),
 });

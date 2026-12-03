@@ -14,7 +14,7 @@ namespace HabitTrackerBE.Repositories.Implementations
         }
 
         public async Task<HabitEntry> GetByHabitAndDate(int habitId, DateTime date, int userId){
-            return await _context.HabitEntries.FirstOrDefaultAsync(x => x.HabitId == habitId && x.Date.Date == x.Date && x.UserId == userId);
+            return await _context.HabitEntries.FirstOrDefaultAsync(x => x.HabitId == habitId && x.Date.Date == date.Date && x.UserId == userId);
         }
 
         public async Task<List<HabitEntry>> GetEntriesByMonth(int userId, int month, int year)

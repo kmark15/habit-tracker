@@ -32,6 +32,8 @@ namespace HabitTrackerBE.Services.Implementations
                 Description = dto.Description,
                 UserId = userId,
                 CreatedAt = DateTime.Now,
+                IsActive = true,
+                IsMandatory = dto.IsMandatory,
             };
             _repo.AddHabit(habit);
             _repo.save();

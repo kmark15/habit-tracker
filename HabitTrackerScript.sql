@@ -42,6 +42,13 @@ EXEC sp_rename 'StudyEnteries', 'StudyEntries';
 
 ALTER TABLE StudyEntries ADD Notes NVARCHAR(255);
 
+-- Add missing columns to Habits table
+ALTER TABLE Habits ADD IsMandatory BIT NOT NULL DEFAULT 0;
+ALTER TABLE Habits ADD IsActive BIT NOT NULL DEFAULT 1;
+ALTER TABLE Habits ADD UpdatedAt DATETIME NULL;
+-- Fix typo: rename Descritpion -> Description
+EXEC sp_rename 'Habits.Descritpion', 'Description', 'COLUMN';
+
 CREATE TABLE Goals(
 Id INT PRIMARY KEY NOT NULL,
 UserId INT NOT NULL,
