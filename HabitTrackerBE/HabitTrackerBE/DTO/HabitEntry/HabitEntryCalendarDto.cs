@@ -4,6 +4,7 @@
         public int HabitId { get; set; }
         public string HabitName { get; set; }
         public bool IsCompleted { get; set; }
+        public bool IsMandatory { get; set; }
     }
     public class HabitEntryCalendarDto
     {

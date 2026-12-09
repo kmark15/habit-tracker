@@ -26,6 +26,7 @@ export interface HabitStatusDto {
   habitId: number;
   habitName: string;
   isCompleted: boolean;
+  isMandatory: boolean;
 }
 
 export interface ToggleHabitEntryDto {
@@ -48,6 +49,18 @@ export interface WeekProductivityDto {
   pending: number;
   total: number;
   completionRate: number;
+}
+
+export interface CalendarDayDto {
+  date: string;
+  totalHabits: number;
+  completedCount: number;
+  habits: HabitStatusDto[];
+}
+
+export interface MonthQueryParams {
+  month: number;
+  year: number;
 }
 
 // Backend returns ApiResponse<T> wrapper, extract data
@@ -88,7 +101,12 @@ export const dashboardApi = baseApi.injectEndpoints({
         body,
       }),
       transformResponse: (response: ApiResponse<HabitEntryDto>) => response.data,
-      invalidatesTags: ["Dashboard", "Week", "TodayHabits", "WeekProductivity"],
+      invalidatesTags: ["Dashboard", "Week", "TodayHabits", "WeekProductivity", "Monthly"],
+    }),
+    getMonthlyHabits: builder.query<CalendarDayDto[], MonthQueryParams>({
+      query: ({ month, year }) => `/habit-entries?month=${month}&year=${year}`,
+      transformResponse: (response: ApiResponse<CalendarDayDto[]>) => response.data,
+      providesTags: ["Monthly"],
     }),
   }),
 });
@@ -99,4 +117,5 @@ export const {
   useGetWeekProductivityQuery,
   useGetTodayHabitsQuery,
   useToggleHabitMutation,
+  useGetMonthlyHabitsQuery,
 } = dashboardApi;

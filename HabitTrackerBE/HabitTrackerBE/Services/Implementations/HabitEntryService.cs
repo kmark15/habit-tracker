@@ -56,7 +56,8 @@ namespace HabitTrackerBE.Services.Implementations
                     {
                         HabitId = h.Id,
                         HabitName = h.Name,
-                        IsCompleted = entry?.IsCompleted ?? false
+                        IsCompleted = entry?.IsCompleted ?? false,
+                        IsMandatory = h.IsMandatory
                     };
                 }).ToList();
 

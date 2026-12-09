@@ -4,6 +4,7 @@ import Register from "@/pages/auth/Register";
 import Dashboard from "@/pages/dashboard/Dashboard";
 import TodayPage from "@/pages/today/TodayPage";
 import HabitManagementPage from "@/pages/habits/HabitManagementPage";
+import HeatmapPage from "@/pages/heatmap/HeatmapPage";
 
 export const routes = [
   {
@@ -29,6 +30,11 @@ export const routes = [
   {
     path: "/habits",
     component: HabitManagementPage,
+    isPublic: false,
+  },
+  {
+    path: "/heatmap",
+    component: HeatmapPage,
     isPublic: false,
   },
   {
