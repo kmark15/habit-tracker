@@ -138,11 +138,6 @@ const HeatmapPage = () => {
   // ── Day-log sheet ────────────────────────────────────────────────────────
   // Data is derived reactively — auto-updates after each toggle + cache refetch
   const selectedDayData = selectedDayNum !== null ? dataByDay.get(selectedDayNum) : undefined;
-  const selectedDateLabel = selectedDayNum !== null
-    ? new Date(year, month - 1, selectedDayNum).toLocaleDateString("en-US", {
-        weekday: "long", month: "long", day: "numeric", year: "numeric",
-      })
-    : "";
   const selectedDateStr = selectedDayNum !== null
     ? new Date(year, month - 1, selectedDayNum).toISOString().split("T")[0]
     : "";
