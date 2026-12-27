@@ -16,3 +16,9 @@ HabitTrackerFE/dist/
 
 # ASP.NET local settings
 **/appsettings.Development.json
+
+# Deployment output and production secrets
+**/publish/
+**/appsettings.Production.json
+
+**/CAREER_PLAN_README.md

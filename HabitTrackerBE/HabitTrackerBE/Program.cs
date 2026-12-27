@@ -31,6 +31,34 @@ var allowedOrigins = builder.Configuration
     .Get<string[]>();
 
 // ============================================================
+// STARTUP CONFIGURATION CHECK
+// ============================================================
+
+// Fail fast with a clear message if required settings are missing,
+// instead of crashing later with an unclear NullReferenceException.
+// In production these come from environment variables, e.g.:
+//   Jwt__Key, ConnectionStrings__DefaultConnection, AllowedOrigins__0
+var jwtKey = jwtSettings["Key"];
+if (string.IsNullOrWhiteSpace(jwtKey) || jwtKey.Length < 32)
+{
+    throw new InvalidOperationException(
+        "Configuration 'Jwt:Key' is missing or shorter than 32 characters.");
+}
+
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "Configuration 'ConnectionStrings:DefaultConnection' is missing.");
+}
+
+if (allowedOrigins is null || allowedOrigins.Length == 0)
+{
+    throw new InvalidOperationException(
+        "Configuration 'AllowedOrigins' is missing. Set at least AllowedOrigins__0.");
+}
+
+// ============================================================
 // JWT AUTHENTICATION CONFIGURATION
 // ============================================================
 
@@ -93,9 +121,15 @@ builder.Services.AddAuthentication(options =>
 // to communicate with SQL Server.
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")
+        connectionString,
+        // Retry on temporary failures, e.g. when a serverless Azure SQL
+        // database is waking up from a pause.
+        sql => sql.EnableRetryOnFailure()
     )
 );
+
+// Health check endpoint used by hosts, Docker and pipelines.
+builder.Services.AddHealthChecks();
 
 builder.Services.AddCors(options =>
 {
@@ -140,7 +174,6 @@ builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 // Register AutoMapper and load MappingProfile/configuration
 // from the assembly containing Program.
 builder.Services.AddAutoMapper(typeof(Program));
-
 
 // ============================================================
 // CUSTOM VALIDATION RESPONSE
@@ -273,6 +306,10 @@ app.UseAuthorization();
 
 // Map controller routes/endpoints.
 app.MapControllers();
+
+// GET /health returns 200 "Healthy" when the API process is running.
+// No login needed.
+app.MapHealthChecks("/health");
 
 
 // Start the application.
